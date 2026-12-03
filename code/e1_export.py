@@ -15,11 +15,11 @@ from e1_report import ours
 
 OUT = Path(sys.argv[1]); (OUT / "scores").mkdir(parents=True, exist_ok=True); (OUT / "matching").mkdir(parents=True, exist_ok=True)
 MARKERS = ("genimage/", "chameleon_data/", "synthbuster_real_matched/", "synthbuster_real_cropped/", "synthbuster/synthbuster/",
-           "cham_matched/", "cham_ctrl/", "evalgen_real_matched/", "evalgen_real_cropped/", "EvalGEN/", "gi_matched/", "gi_ctrl/",
+           "cham_matched/", "cham_ctrl/", "evalgen_real_matched/", "evalgen_real_cropped/", "EvalGEN/", "gi_matched/", "gi_ctrl/", "gi_sym/",
            "vision/")
 RELEASED = ["bfree", "dda", "npr", "alignedforensics", "spai"]
 PUBLIC = {"genimage_orig": "genimage_as_distributed", "genimage_q95": "genimage_q95", "gi_c": "genimage_processing_control",
-          "gi_m": "genimage_size_matched", "cham": "chameleon", "cham_c": "chameleon_processing_control",
+          "gi_m": "genimage_size_matched", "gi_s": "genimage_symmetric", "cham": "chameleon", "cham_c": "chameleon_processing_control",
           "cham_m": "chameleon_size_matched", "sb_raw": "synthbuster_downscaled_no_resave", "sb_q95": "synthbuster_downscaled",
           "sb_crop_q95": "synthbuster_cropped", "eg_q95": "evalgen_downscaled", "eg_crop_q95": "evalgen_cropped", "e5": "e5_vision"}
 
@@ -32,7 +32,7 @@ def rel(p):
 
 
 def main():
-    for name, (man, idxf, q) in SETS.items():
+    for name, (man, idxf, q) in [(n, v) for n, v in SETS.items() if n in PUBLIC]:
         R = list(csv.DictReader(open(ROOT / man))); I = np.load(ROOT / idxf)
         cols = {}
         for d in RELEASED:

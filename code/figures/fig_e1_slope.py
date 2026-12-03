@@ -4,7 +4,7 @@ bootstrap intervals (e1_stats.py: Synthbuster resampled by RAISE photograph, oth
 Grey context, two accents per panel where the panel has a story; direct labels instead of a legend.
     anchor/bin/python figures/fig_e1_slope.py        (reads runs/e1/stats_tpr.csv)  -> e1_slope.pdf/.png
 """
-import csv, sys
+import csv, os, sys
 from pathlib import Path
 import numpy as np
 
@@ -14,7 +14,8 @@ import matplotlib.pyplot as plt
 
 SHORT = {"SimLBR (released)": "SimLBR", "Deja VAE-I": "Déjà VAE-I", "AlignedForensics": "AlignedForensics"}
 PANELS = [  # (benchmark, versions, x labels, title, accents {detector: colour})
-    ("GenImage", ["genimage_orig", "genimage_q95", "gi_c", "gi_m"], ["as\ndistrib.", "JPEG\nq95", "proc.\ncontrol", "size-\nmatched"],
+    ("GenImage", ["genimage_orig", "genimage_q95", "gi_c", "gi_m"] + (["gi_s"] if os.environ.get("SLOPE_SYM") else []),
+     ["as\ndistrib.", "JPEG\nq95", "proc.\ncontrol", "size-\nmatched"] + (["both\nresized"] if os.environ.get("SLOPE_SYM") else []),
      "a  GenImage\nformat and size cues", {"NPR": ORANGE, "AlignedForensics": BLUE}),
     ("Chameleon", ["cham", "cham_c", "cham_m"], ["as\ndistributed", "resize +\nJPEG", "size-\nmatched"],
      "b  Chameleon\nprocessing vs width", {"B-Free": ORANGE, "SimLBR (released)": BLUE}),
@@ -71,7 +72,7 @@ def main():
         for yv in (25, 50, 75):
             ax.axhline(yv, color=GRID, lw=0.5, zorder=0)
     axes[0].set_ylabel("Generated images detected (%)\nat 5% false-positive rate")
-    save(fig, "e1_slope")
+    save(fig, "e1_slope_sym" if os.environ.get("SLOPE_SYM") else "e1_slope")   # TIFS: with the symmetric GenImage control
 
 
 if __name__ == "__main__":

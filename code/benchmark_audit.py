@@ -108,12 +108,13 @@ BENCH = {
     "genimage_size_matched": lambda: manifest(ROOT / "runs/gi_m/manifest.csv"),
     "evalgen_downscaled": lambda: manifest(ROOT / "runs/eg/manifest.csv"),
     "evalgen_cropped": lambda: manifest(ROOT / "runs/eg_crop/manifest.csv"),
+    "genimage_symmetric": lambda: manifest(ROOT / "runs/gi_s/manifest.csv"),     # both classes resized to 224 (gi_match.py sym)
 }
 
 
 RESAVE = "_after_q95_resave"          # suffix: the same rows, described after the pipelines' JPEG q95 re-save
 for _b in ("genimage_size_matched", "genimage_processing_control", "synthbuster_downscaled", "synthbuster_cropped",
-           "evalgen_downscaled", "evalgen_cropped"):
+           "evalgen_downscaled", "evalgen_cropped", "genimage_symmetric"):
     BENCH[_b + RESAVE] = BENCH[_b]
 
 

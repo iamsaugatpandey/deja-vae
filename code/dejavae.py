@@ -39,6 +39,7 @@ SETS = {   # name -> (manifest, folder holding the comparison methods' scores, t
     "e5": ("runs/e5/manifest.csv", "runs/e5", 95),                 # revision E5: VISION phone photos (real only)
     "gi_c": ("runs/gi_c/manifest.csv", "runs/gi_c", 95),           # revision: GenImage subset, processing-only control
     "gi_m": ("runs/gi_m/manifest.csv", "runs/gi_m", 95),           # revision: GenImage subset, size-matched
+    "gi_s": ("runs/gi_s/manifest.csv", "runs/gi_s", 95),           # TIFS revision: both classes resized to 224 (symmetric)
 }
 N_TRAIN = int(os.environ.get("DV_NTRAIN", 5000))
 LIMIT = int(os.environ.get("DV_LIMIT", 0))   # smoke test: keep ~LIMIT test rows per (split, label, source)

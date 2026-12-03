@@ -31,6 +31,14 @@ E1 report: released detectors and the paper's own methods on the same subset row
     5. Deja VAE-I                 TPR@5  77.1  worst  41.3  AUROC 0.959  FPR(test reals)  3.9
     6. SPAI                       TPR@5  75.4  worst  45.6  AUROC 0.945  FPR(test reals)  6.1
     7. NPR                        TPR@5   1.8  worst   0.4  AUROC 0.447  FPR(test reals)  4.8
+  [gi_s]  (re-save: 95)
+    1. SimLBR (released)          TPR@5  82.8  worst  42.4  AUROC 0.957  FPR(test reals)  3.6
+    2. DDA                        TPR@5  58.6  worst  39.2  AUROC 0.923  FPR(test reals)  3.4
+    3. B-Free                     TPR@5  58.4  worst  32.4  AUROC 0.878  FPR(test reals)  5.5
+    4. AlignedForensics           TPR@5  56.3  worst  18.4  AUROC 0.885  FPR(test reals)  4.1
+    5. Deja VAE-I                 TPR@5  55.0  worst  22.4  AUROC 0.898  FPR(test reals)  4.7
+    6. SPAI                       TPR@5  40.2  worst  12.4  AUROC 0.808  FPR(test reals)  6.5
+    7. NPR                        TPR@5   6.7  worst   2.8  AUROC 0.450  FPR(test reals)  6.7
 
 === Chameleon
   [cham]  (re-save: none)

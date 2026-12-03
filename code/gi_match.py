@@ -76,5 +76,39 @@ def make():
           f"area kept by the crop median {np.median(L[:, 2] * L[:, 3] / (L[:, 0] * L[:, 1])):.2f}", flush=True)
 
 
+SYM = 224          # common target side: below every native size except BigGAN (128), so every image is resampled
+
+
+def make_sym():
+    """gi_s (symmetric control, added in response to review): EVERY image of the E1 GenImage subset, real and generated,
+    is centre-cropped to a square and resized (bicubic) to SYM x SYM, then saved losslessly (PNG); the pipelines' usual
+    q95 re-save then applies to both classes. Size, format and compression history no longer separate the classes, and
+    resampling is applied to both classes instead of to the generated images only (as in gi_m / gi_c).
+        anchor/bin/python -I gi_match.py sym  -> ~/anchor_data/gi_sym, runs/gi_s/manifest.csv, idx_all.npy, resize_log.npy"""
+    from PIL import Image
+    R = list(csv.DictReader(open(ROOT / "runs/p2/manifest.csv"))); I = np.load(ROOT / "runs/p4s/aeroblade/idx.npy")
+    rows = [dict(R[i]) for i in I]; out_dir = Path.home() / "anchor_data" / "gi_sym"; out_dir.mkdir(parents=True, exist_ok=True)
+    log = []
+    for k, r in enumerate(rows):
+        src = r["path"] if Path(r["path"]).is_absolute() else str(ROOT / r["path"])
+        dst = out_dir / f"{Path(src).stem}_{k}.png"
+        with Image.open(src) as im0:
+            im = im0.convert("RGB")
+        w, h = im.size; s = min(w, h); l, t = (w - s) // 2, (h - s) // 2
+        if not dst.exists():
+            im.crop((l, t, l + s, t + s)).resize((SYM, SYM), Image.BICUBIC).save(dst, "PNG")
+        r["path"] = str(dst); log.append([int(r["label"]), w, h, SYM / s])
+        if k % 500 == 0:
+            print(f"sym {k}/{len(rows)}", flush=True)
+    d = ROOT / "runs" / "gi_s"; d.mkdir(parents=True, exist_ok=True)
+    with open(d / "manifest.csv", "w", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=["path", "label", "split", "source"]); wr.writeheader()
+        wr.writerows([{k: r[k] for k in ("path", "label", "split", "source")} for r in rows])
+    np.save(d / "idx_all.npy", np.arange(len(rows))); L = np.array(log); np.save(d / "resize_log.npy", L)
+    for lab in (0, 1):
+        f = L[L[:, 0] == lab, 3]
+        print(f"{'generated' if lab else 'real'}: resize factor median {np.median(f):.2f}, upscaled {100 * (f > 1).mean():.0f}%", flush=True)
+
+
 if __name__ == "__main__":
-    {"make": make}[sys.argv[1]]()
+    {"make": make, "sym": make_sym}[sys.argv[1]]()

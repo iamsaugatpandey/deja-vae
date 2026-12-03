@@ -34,6 +34,7 @@ SETS = {   # name: (manifest, subset index file, JPEG re-save quality or None)
     "e5": ("runs/e5/manifest.csv", "runs/e5/idx_all.npy", None),                # E5: VISION phone photos as shared (real only)
     "gi_c": ("runs/gi_c/manifest.csv", "runs/gi_c/idx_all.npy", 95),            # GenImage subset, processing-only control (gi_match.py)
     "gi_m": ("runs/gi_m/manifest.csv", "runs/gi_m/idx_all.npy", 95),            # GenImage subset, size-matched
+    "gi_s": ("runs/gi_s/manifest.csv", "runs/gi_s/idx_all.npy", 95),            # GenImage subset, both classes to 224 (symmetric)
 }
 
 

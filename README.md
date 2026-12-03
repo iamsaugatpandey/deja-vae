@@ -132,6 +132,7 @@ outside this repository; `e1_score.py` lists the versions and the two memory-dri
 | Metadata audit (no pixels), files as stored and as scored (after the JPEG q95 re-save, suffix `_after_q95_resave`) | `benchmark_audit.py`, `figures/fig_audit.py` | | `results/metadata_audit.txt` |
 | Reproduction checks against published numbers (DDA's and SPAI's papers) | `repro_check.py`, `npr_variant_check.py`, `e1_score.py --sets eg_raw_fake` | | `results/reproduction_checks.txt`, `scores/reproduction_checks.csv.gz` |
 | Size-matched GenImage and its processing-only control | `gi_match.py` (`make`) | `revision_gi.sh` | `matching/genimage_size_matched.csv` |
+| Symmetric GenImage control (both classes resized to 224 x 224) | `gi_match.py` (`sym`) | `revision_gi_s.sh` | `matching/genimage_symmetric.csv`, `scores/e1_genimage_symmetric.csv.gz` |
 | EvalGEN with RAISE reals (downscaled, cropped to 1024 px) | `evalgen_prep.py` | `revision_eg.sh` | `matching/evalgen_reals.csv` |
 | Released detectors and our methods on every version | `e1_score.py`, `e1_report.py`, `e1_stats.py`, `figures/fig_e1_slope.py` | `revision_eg.sh`, `revision_gi.sh` | `scores/e1_<version>.csv.gz`, `results/e1_*.txt`, `results/stats_*.csv` |
 | Pre-registered test with SD1-decoder copies | `review_copies.py --ae sd1`, `zhou_compare.py` | `revision_e4.sh`, `revision_e4b.sh` | `results/zhou_compare.txt` |
