@@ -1,0 +1,32 @@
+E6 report: false-alarm rate on photographs from recent phones (2023-2026 models, Wikimedia Commons), per detector,
+713 photographs from 20 recent phone models (Apple 320, Google 151, Samsung 203, Xiaomi 39)
+
+=== threshold: own
+  detector                       recent phones         VISION native         recent - VISION   by brand (recent)
+  B-Free                     41.2 [34.1, 48.3]     15.4 [ 9.7, 21.7]     +25.8 [+15.8,+35.4]   Apple 52.8  Google 36.4  Samsung 27.6  Xiaomi 35.9
+  DDA                        36.2 [31.2, 42.0]      7.1 [ 4.3, 10.9]     +29.0 [+22.9,+35.6]   Apple 41.9  Google 31.1  Samsung 27.6  Xiaomi 53.8
+  NPR                        80.6 [77.4, 84.6]     79.4 [72.4, 85.3]      +1.2 [ -5.1, +8.9]   Apple 77.5  Google 92.1  Samsung 74.9  Xiaomi 92.3
+  AlignedForensics            1.4 [ 0.6,  2.3]      0.1 [ 0.0,  0.4]      +1.3 [ +0.4, +2.1]   Apple 2.2  Google 2.0  Samsung 0.0  Xiaomi 0.0
+  SPAI                       47.0 [41.6, 52.3]      7.1 [ 4.0, 10.3]     +39.8 [+33.8,+45.9]   Apple 50.9  Google 42.4  Samsung 42.4  Xiaomi 56.4
+  SimLBR (released)          27.8 [24.6, 31.1]     14.3 [11.3, 17.3]     +13.5 [ +9.0,+17.9]   Apple 28.4  Google 25.8  Samsung 28.6  Xiaomi 25.6
+
+=== threshold: camera
+  detector                       recent phones         VISION native         recent - VISION   by brand (recent)
+  B-Free                     77.0 [70.9, 82.6]     40.0 [31.1, 49.1]     +37.0 [+26.2,+48.0]   Apple 88.4  Google 68.9  Samsung 66.5  Xiaomi 69.2
+  DDA                        21.6 [17.6, 26.1]      1.7 [ 0.4,  3.3]     +19.9 [+15.7,+24.6]   Apple 25.3  Google 20.5  Samsung 13.8  Xiaomi 35.9
+  NPR                         1.4 [ 0.7,  2.2]      0.6 [ 0.1,  1.1]      +0.8 [ -0.1, +1.8]   Apple 0.9  Google 2.0  Samsung 1.5  Xiaomi 2.6
+  AlignedForensics           12.9 [10.1, 15.9]      2.1 [ 1.0,  3.7]     +10.8 [ +7.7,+13.8]   Apple 15.9  Google 13.2  Samsung 9.4  Xiaomi 5.1
+  SPAI                       14.7 [11.4, 18.6]      0.4 [ 0.0,  1.3]     +14.3 [+11.0,+18.2]   Apple 17.2  Google 10.6  Samsung 11.3  Xiaomi 28.2
+  SimLBR (released)           7.4 [ 4.9, 10.0]      2.9 [ 1.7,  4.4]      +4.6 [ +1.9, +7.3]   Apple 7.8  Google 5.3  Samsung 7.9  Xiaomi 10.3
+  Deja VAE-I                 40.4 [36.7, 44.0]     23.0 [17.5, 29.2]     +17.4 [+10.1,+24.2]   Apple 45.2  Google 34.0  Samsung 37.1  Xiaomi 43.6
+
+=== threshold: genimage
+  detector                       recent phones         VISION native         recent - VISION   by brand (recent)
+  B-Free                     72.8 [66.8, 78.7]     37.6 [28.9, 46.7]     +35.2 [+24.2,+46.4]   Apple 84.1  Google 66.2  Samsung 60.6  Xiaomi 69.2
+  DDA                        48.5 [43.5, 53.9]     16.7 [12.1, 22.3]     +31.8 [+24.4,+38.9]   Apple 54.7  Google 44.4  Samsung 39.4  Xiaomi 61.5
+  NPR                        40.3 [35.7, 46.1]     28.4 [22.6, 34.0]     +11.8 [ +4.7,+20.8]   Apple 36.2  Google 51.7  Samsung 31.5  Xiaomi 74.4
+  AlignedForensics           13.2 [10.5, 16.1]      2.1 [ 1.0,  3.7]     +11.0 [ +8.0,+14.0]   Apple 16.2  Google 13.2  Samsung 9.9  Xiaomi 5.1
+  SPAI                       20.8 [16.9, 25.2]      0.9 [ 0.0,  2.0]     +19.9 [+16.0,+24.4]   Apple 23.8  Google 15.9  Samsung 16.3  Xiaomi 38.5
+  SimLBR (released)          38.1 [34.8, 41.5]     22.4 [18.9, 25.6]     +15.7 [+10.9,+20.4]   Apple 37.5  Google 35.1  Samsung 41.9  Xiaomi 35.9
+  Deja VAE-I                 62.0 [56.5, 67.1]     41.7 [34.2, 49.8]     +20.3 [ +9.8,+29.5]   Apple 71.1  Google 49.4  Samsung 57.0  Xiaomi 62.4
+

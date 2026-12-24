@@ -1,0 +1,244 @@
+{
+ "Taken with iPhone 15": {
+  "members": 300,
+  "kept": 40,
+  "uploaders": 21,
+  "rejected": {
+   "size": 1,
+   "edited": 11,
+   "uploader cap": 5,
+   "no exif": 2,
+   "not jpeg": 1
+  }
+ },
+ "Taken with iPhone 15 Pro": {
+  "members": 845,
+  "kept": 40,
+  "uploaders": 23,
+  "rejected": {
+   "uploader cap": 61,
+   "size": 15,
+   "no exif": 3,
+   "edited": 4,
+   "not jpeg": 1
+  }
+ },
+ "Taken with iPhone 15 Pro Max": {
+  "members": 1352,
+  "kept": 40,
+  "uploaders": 16,
+  "rejected": {
+   "edited": 11,
+   "uploader cap": 5,
+   "size": 6,
+   "not jpeg": 1
+  }
+ },
+ "Taken with iPhone 16": {
+  "members": 281,
+  "kept": 40,
+  "uploaders": 18,
+  "rejected": {
+   "edited": 27,
+   "size": 20,
+   "no exif": 3,
+   "uploader cap": 52
+  }
+ },
+ "Taken with iPhone 16 Pro": {
+  "members": 2055,
+  "kept": 40,
+  "uploaders": 19,
+  "rejected": {
+   "edited": 203,
+   "size": 10,
+   "uploader cap": 76,
+   "no exif": 1
+  }
+ },
+ "Taken with iPhone 16 Pro Max": {
+  "members": 630,
+  "kept": 40,
+  "uploaders": 21,
+  "rejected": {
+   "size": 8,
+   "edited": 66,
+   "not jpeg": 22,
+   "uploader cap": 85,
+   "date": 1
+  }
+ },
+ "Taken with iPhone 17 Pro": {
+  "members": 1985,
+  "kept": 40,
+  "uploaders": 18,
+  "rejected": {
+   "edited": 142,
+   "uploader cap": 1654,
+   "size": 26,
+   "not jpeg": 3,
+   "no exif": 1
+  }
+ },
+ "Taken with iPhone 17 Pro Max": {
+  "members": 947,
+  "kept": 40,
+  "uploaders": 17,
+  "rejected": {
+   "uploader cap": 642,
+   "size": 13,
+   "edited": 3,
+   "no exif": 6
+  }
+ },
+ "Taken with Samsung Galaxy S23": {
+  "members": 5055,
+  "kept": 40,
+  "uploaders": 20,
+  "rejected": {
+   "size": 943,
+   "edited": 72,
+   "no exif": 15,
+   "uploader cap": 254,
+   "date": 4,
+   "not jpeg": 3
+  }
+ },
+ "Taken with Samsung Galaxy S23 Ultra": {
+  "members": 2550,
+  "kept": 40,
+  "uploaders": 16,
+  "rejected": {
+   "size": 507,
+   "edited": 33,
+   "uploader cap": 283,
+   "licence": 4,
+   "not jpeg": 3,
+   "no exif": 3
+  }
+ },
+ "Taken with Samsung Galaxy S24": {
+  "members": 1377,
+  "kept": 40,
+  "uploaders": 21,
+  "rejected": {
+   "uploader cap": 153,
+   "size": 21,
+   "edited": 19,
+   "date": 2,
+   "not jpeg": 2,
+   "no exif": 3
+  }
+ },
+ "Taken with Samsung Galaxy S24 Ultra": {
+  "members": 5043,
+  "kept": 40,
+  "uploaders": 19,
+  "rejected": {
+   "size": 1133,
+   "edited": 1169,
+   "uploader cap": 528,
+   "licence": 71,
+   "no exif": 5,
+   "not jpeg": 3
+  }
+ },
+ "Taken with Samsung Galaxy S25 Ultra": {
+  "members": 12606,
+  "kept": 29,
+  "uploaders": 9,
+  "rejected": {
+   "size": 5165,
+   "uploader cap": 6827,
+   "not jpeg": 3,
+   "edited": 516,
+   "no exif": 62,
+   "date": 3,
+   "licence": 1
+  }
+ },
+ "Taken with Samsung Galaxy S26 Ultra": {
+  "members": 5666,
+  "kept": 14,
+  "uploaders": 4,
+  "rejected": {
+   "size": 719,
+   "uploader cap": 4896,
+   "no exif": 8,
+   "not jpeg": 17,
+   "edited": 10,
+   "date": 2
+  }
+ },
+ "Taken with Google Pixel 8 Pro": {
+  "members": 818,
+  "kept": 40,
+  "uploaders": 17,
+  "rejected": {
+   "uploader cap": 225,
+   "size": 93,
+   "edited": 33,
+   "not jpeg": 3
+  }
+ },
+ "Taken with Google Pixel 9": {
+  "members": 637,
+  "kept": 40,
+  "uploaders": 16,
+  "rejected": {
+   "no exif": 212,
+   "edited": 22,
+   "uploader cap": 42,
+   "size": 21,
+   "not jpeg": 1
+  }
+ },
+ "Taken with Google Pixel 9 Pro": {
+  "members": 929,
+  "kept": 31,
+  "uploaders": 14,
+  "rejected": {
+   "size": 116,
+   "edited": 391,
+   "no exif": 105,
+   "uploader cap": 284,
+   "not jpeg": 2
+  }
+ },
+ "Taken with Google Pixel 10 Pro": {
+  "members": 456,
+  "kept": 40,
+  "uploaders": 17,
+  "rejected": {
+   "size": 11,
+   "uploader cap": 120,
+   "no exif": 19,
+   "edited": 2
+  }
+ },
+ "Taken with Xiaomi 14 Ultra": {
+  "members": 731,
+  "kept": 25,
+  "uploaders": 8,
+  "rejected": {
+   "uploader cap": 563,
+   "size": 60,
+   "no exif": 32,
+   "edited": 48,
+   "date": 3
+  }
+ },
+ "Taken with Xiaomi 15 Ultra": {
+  "members": 872,
+  "kept": 14,
+  "uploaders": 4,
+  "rejected": {
+   "size": 22,
+   "uploader cap": 764,
+   "edited": 68,
+   "not jpeg": 2,
+   "no exif": 1,
+   "date": 1
+  }
+ }
+}

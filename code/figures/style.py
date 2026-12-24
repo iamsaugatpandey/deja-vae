@@ -52,3 +52,24 @@ def save(fig, name):
     out = Path(__file__).parent
     fig.savefig(out / f"{name}.pdf"); fig.savefig(out / f"{name}.png", dpi=220)
     print("wrote", out / f"{name}.pdf")
+
+
+# FIG_IVC=1: Image and Vision Computing version. The instrument is called the autoencoder probe (AEP) there, and the
+# figures are written to figures/ivc/ so that the TIFS / arXiv figures stay unchanged.
+import os as _os
+if _os.environ.get("FIG_IVC") == "1":
+    import matplotlib.text as _mtext
+    import matplotlib.figure as _mfig
+    _set_text = _mtext.Text.set_text
+    def _ivc_text(self, s):
+        if isinstance(s, str):
+            s = s.replace("Déjà VAE", "AEP").replace("Deja VAE", "AEP")
+        return _set_text(self, s)
+    _mtext.Text.set_text = _ivc_text
+    _savefig = _mfig.Figure.savefig
+    def _ivc_save(self, fname, *a, **k):
+        if isinstance(fname, (str, _os.PathLike)):
+            fname = _os.fspath(fname); d, b = _os.path.split(fname)
+            d = _os.path.join(d or ".", "ivc"); _os.makedirs(d, exist_ok=True); fname = _os.path.join(d, b)
+        return _savefig(self, fname, *a, **k)
+    _mfig.Figure.savefig = _ivc_save

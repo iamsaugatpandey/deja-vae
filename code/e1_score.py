@@ -35,6 +35,7 @@ SETS = {   # name: (manifest, subset index file, JPEG re-save quality or None)
     "gi_c": ("runs/gi_c/manifest.csv", "runs/gi_c/idx_all.npy", 95),            # GenImage subset, processing-only control (gi_match.py)
     "gi_m": ("runs/gi_m/manifest.csv", "runs/gi_m/idx_all.npy", 95),            # GenImage subset, size-matched
     "gi_s": ("runs/gi_s/manifest.csv", "runs/gi_s/idx_all.npy", 95),            # GenImage subset, both classes to 224 (symmetric)
+    "e6": ("runs/e6/manifest.csv", "runs/e6/idx_all.npy", None),                # E6: recent phones (2023-26), Wikimedia Commons, as stored
 }
 
 

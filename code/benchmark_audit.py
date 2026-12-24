@@ -13,6 +13,8 @@ per-generator table shows where a pooled AUROC hides a perfect shortcut for one 
 
     anchor/bin/python -I benchmark_audit.py            -> runs/audit/{features_<bench>.npz, audit.txt, per_generator.txt}
     anchor/bin/python -I benchmark_audit.py --bench genimage chameleon
+Any other benchmark (a CSV with columns path, label [0 real, 1 generated] and optionally source):
+    anchor/bin/python -I benchmark_audit.py --manifest my_benchmark.csv [--resave 95]
 """
 import argparse, csv, os, sys
 from pathlib import Path
@@ -187,10 +189,26 @@ def auroc_cv(X, y):
     return roc_auc_score(y, p)
 
 
+def audit_manifest(path, resave=None):
+    """Audit any benchmark listed in a CSV (path, label[, source]); prints the AUROC of each feature group."""
+    with open(path) as f:
+        rows = list(csv.DictReader(f))
+    X = np.array([describe(r["path"], resave=resave) for r in rows], float); y = np.array([int(r["label"]) for r in rows])
+    print(f"{path}: {int((y == 0).sum())} real, {int((y == 1).sum())} generated" + (f", as scored after a JPEG q{resave} re-save" if resave else ""))
+    for g, c in GROUPS.items():
+        print(f"  {g:12s} AUROC {auroc_cv(X[:, c], y):.3f}")
+    print("0.5 = the metadata carry no information about the label; values near 1 mean the benchmark can be solved without pixels.")
+
+
 def main():
     import pandas as pd
     ap_ = argparse.ArgumentParser(); ap_.add_argument("--bench", nargs="+", default=list(BENCH))
-    a = ap_.parse_args(); OUT.mkdir(parents=True, exist_ok=True)
+    ap_.add_argument("--manifest", help="audit any benchmark: CSV with columns path, label (0 real, 1 generated)")
+    ap_.add_argument("--resave", type=int, default=None, help="with --manifest: describe files after an in-memory JPEG re-save")
+    a = ap_.parse_args()
+    if a.manifest:
+        return audit_manifest(a.manifest, a.resave)
+    OUT.mkdir(parents=True, exist_ok=True)
     pooled, per = {}, []
     for name in a.bench:
         F = features(name)
